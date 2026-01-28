@@ -1,0 +1,11 @@
+@use '../settings/colors';
+@use '../settings/fonts';
+
+.l-container {
+  background: colors.$background-app ;
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  height: 100dvh;
+}
+

@@ -1,0 +1,13 @@
+$font-names: (
+        "GoogleSansFlexVariable",
+);
+
+@each $font in $font-names {
+  @font-face {
+    font-family: #{$font};
+    src: url("/assets/fonts/#{$font}.ttf") format("truetype")
+  }
+}
+
+/*********** Variables of Typography ********/
+$standard: "GoogleSansFlexVariable", sans-serif;

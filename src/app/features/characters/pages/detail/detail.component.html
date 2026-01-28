@@ -1,0 +1,30 @@
+<div class="l-standard">
+
+  <button routerLink="/characters" class="btn-back">
+    ← Volver
+  </button>
+
+  <ng-container *ngIf="character$ | async as character">
+
+    <h2>{{ character.name }}</h2>
+
+    <img
+      [src]="character.image"
+      alt="character"
+    />
+
+    <p>Estado: {{ character.status }}</p>
+    <p>Especie: {{ character.species }}</p>
+    <p>Ubicación: {{ character.location.name }}</p>
+
+    <h4>Episodios</h4>
+
+    <ul>
+      <li *ngFor="let epi of character.episode">
+        {{ epi }}
+      </li>
+    </ul>
+
+  </ng-container>
+
+</div>

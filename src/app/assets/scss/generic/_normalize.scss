@@ -1,0 +1,34 @@
+@use '../settings/colors';
+@use '../settings/fonts';
+
+html {
+  color: colors.$text-main;
+  font-family: fonts.$standard;
+  font-size: 1rem;
+  min-width: 22.5rem;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+}
+
+p, ul, a {
+  margin: 0;
+  padding: 0;
+}
+
+
+br {
+  display: none;
+}
+
+div {
+  margin: 0;
+  padding: 0;
+}

@@ -1,0 +1,9 @@
+@use '../settings/colors';
+@use '../settings/fonts';
+
+.pagination {
+  align-items: center;
+  display: flex;
+  place-content: center;
+  gap: 1rem;
+}

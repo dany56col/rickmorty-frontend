@@ -1,0 +1,9 @@
+@use '../settings/colors';
+@use '../settings/fonts';
+
+.input-filters {
+  border: 0.063rem solid colors.$border;
+  border-radius: 1rem;
+  padding: 1rem 0.5rem;
+  font-variation-settings: 'wght' 500;
+}

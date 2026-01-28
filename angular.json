@@ -23,6 +23,13 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "src"
+              ]
+            },
+
             "assets": [
               {
                 "glob": "**/*",
@@ -59,6 +66,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
             "production": {
               "buildTarget": "rickmorty-frontend:build:production"

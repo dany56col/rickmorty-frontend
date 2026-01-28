@@ -1,0 +1,74 @@
+<div class="l-standard"  routerLinkActive="active">
+
+  <h2>Personajes Ricky</h2>
+  <div class="filters">
+    <input
+      #search
+      type="text"
+      class="input-filters"
+      placeholder="Buscar por nombre"
+      (input)="onSearch(search.value)"
+    />
+
+    <select #status (change)="onStatus(status.value)" class="filters__buttons">
+      <option value="">Todos</option>
+      <option value="Alive">Vivo</option>
+      <option value="Dead">Muerto</option>
+      <option value="unknown">Desconocido</option>
+    </select>
+
+
+    <select #species (change)="onSpecies(species.value)"  class="filters__buttons">
+      <option value="">Todas</option>
+      <option value="Human">Humano</option>
+      <option value="Alien">Alien</option>
+    </select>
+
+  </div>
+
+
+  <ng-container *ngIf="characters$ | async as characters">
+
+    <div *ngIf="!characters.length">
+      No hay datos
+    </div>
+
+    <div class="list-card">
+      <div
+        class="card"
+        *ngFor="let character of characters"
+        [routerLink]="['/characters', character.id]"
+      >
+        <img
+          class="card__img"
+          [src]="character.image"
+          alt="character" />
+        <div class="card__container-text">
+          <h4>Nombre: {{ character.name }}</h4>
+          <p>Estado: {{ character.status }}</p>
+        </div>
+
+        <div class="card__container-text">
+          <p>Especie: {{ character.species }}</p>
+          <h4>Ubicación: {{ character.location.name }}</h4>
+        </div>
+      </div>
+    </div>
+    <div class="pagination" *ngIf="characters.length">
+
+      <button
+        (click)="prevPage()"
+        [disabled]="page === 1">
+        ◀ Anterior
+      </button>
+
+      <span>Página {{ page }}</span>
+
+      <button
+        (click)="nextPage()"
+        [disabled]="!hasNext">
+        Siguiente ▶
+      </button>
+    </div>
+  </ng-container>
+</div>
